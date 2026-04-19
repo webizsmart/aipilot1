@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 활용 업무 향상 프로젝트 - 바이브 코딩 실전 워크숍</title>
+    <meta name="description" content="코딩 몰라도 OK! AI와 대화하며 단 2시간 만에 나만의 웹사이트를 직접 제작하는 실전 워크숍. NotebookLM을 활용한 아이디어 자산화부터 실전 웹사이트 제작까지.">
+    
+    <!-- Meta Tags for Social Media -->
+    <meta property="og:title" content="AI 활용 업무 향상 프로젝트 - 바이브 코딩 실전 워크숍">
+    <meta property="og:description" content="AI로 내 사업 아이템을 실현하고 홍보 사이트를 제작하세요.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- HTML to Canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        display: ['Outfit', 'Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a',
+                            gold: '#f59e0b',
+                            accent: '#38bdf8',
+                            slate: '#1e293b',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-navy text-slate-100 selection:bg-brand-gold/30">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-brand-navy/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-gold rounded-lg flex items-center justify-center">
+                    <i data-lucide="zap" class="w-5 h-5 text-brand-navy fill-current"></i>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight">VibeCoding</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+                <a href="#curriculum" class="hover:text-brand-gold transition-colors">커리큘럼</a>
+                <a href="#info" class="hover:text-brand-gold transition-colors">강의안내</a>
+                <a href="#contact" class="hover:text-brand-gold transition-colors">신청하기</a>
+            </div>
+            <button onclick="downloadPoster()" class="bg-brand-gold hover:bg-yellow-500 text-brand-navy px-4 py-2 rounded-full text-sm font-bold transition-all hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg shadow-brand-gold/20">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                포스터 저장
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="poster-content" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20">
+            <!-- Background Decorative Elements -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-gold/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-brand-accent/10 rounded-full blur-[100px] animate-pulse-slow" style="animation-delay: 2s"></div>
+            
+            <div class="container max-w-5xl mx-auto px-6 relative z-10 py-20 text-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm shadow-xl">
+                        <span class="flex h-2 w-2 rounded-full bg-brand-gold animate-ping"></span>
+                        <span class="text-brand-gold font-bold text-xs md:text-sm tracking-widest uppercase">Vibe Coding Workshop 2026</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-black leading-[1.1] tracking-tight text-white mb-6">
+                        AI를 활용한 <br/>
+                        <span class="bg-gradient-to-r from-brand-gold via-yellow-400 to-brand-gold bg-clip-text text-transparent">업무 생산성 향상</span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-slate-400 font-light max-w-3xl mx-auto break-keep leading-relaxed">
+                        내 사업 아이템, 단 <strong class="text-white font-bold px-2 py-1 bg-brand-gold/10 rounded border border-brand-gold/20 select-none">2시간</strong> 만에 <br class="hidden md:block"/>
+                        AI로 실현하고 홍보 사이트까지 직접 제작하세요.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center gap-4 mt-12">
+                        <div class="bg-slate-800/50 backdrop-blur-md border border-white/5 px-6 py-4 rounded-2xl flex flex-col items-center shadow-2xl transition-transform hover:-translate-y-1">
+                            <i data-lucide="clock" class="w-6 h-6 text-brand-gold mb-2"></i>
+                            <span class="text-xl font-bold">2시간 완성</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-tighter">Quick result</span>
+                        </div>
+                        <div class="bg-slate-800/50 backdrop-blur-md border border-white/5 px-6 py-4 rounded-2xl flex flex-col items-center shadow-2xl transition-transform hover:-translate-y-1">
+                            <i data-lucide="gift" class="w-6 h-6 text-brand-gold mb-2"></i>
+                            <span class="text-xl font-bold">전액 무료</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-tighter">Pilot offer</span>
+                        </div>
+                        <div class="bg-slate-800/50 backdrop-blur-md border border-white/5 px-6 py-4 rounded-2xl flex flex-col items-center shadow-2xl transition-transform hover:-translate-y-1">
+                            <i data-lucide="laptop" class="w-6 h-6 text-brand-gold mb-2"></i>
+                            <span class="text-xl font-bold">직접 제작</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-tighter">Hands-on</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Abstract Graphic -->
+            <div class="w-full h-3 bg-brand-gold absolute bottom-0"></div>
+        </section>
+
+        <!-- Curriculum Section -->
+        <section id="curriculum" class="py-32 bg-brand-slate relative">
+            <div class="container max-w-6xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">무엇을 배우나요?</h2>
+                    <div class="w-20 h-1.5 bg-brand-gold mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="group relative bg-brand-navy p-10 rounded-3xl border border-white/5 hover:border-brand-gold/30 transition-all duration-500 overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 bg-brand-gold/5 rounded-full transition-transform group-hover:scale-150 duration-700"></div>
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-slate-800 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-gold group-hover:text-brand-navy transition-colors duration-500">
+                                <i data-lucide="brain-circuit" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-4">아이디어의 자산화</h3>
+                            <p class="text-slate-400 leading-relaxed break-keep">
+                                <strong class="text-brand-gold">NotebookLM</strong>으로 나만의 흩어진 아이디어를 모아 체계적인 사업 지식 베이스를 구축합니다. 단순한 기록이 아닌 실행 가능한 데이터로 변모시킵니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="group relative bg-brand-navy p-10 rounded-3xl border border-white/5 hover:border-brand-gold/30 transition-all duration-500 overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 bg-brand-accent/5 rounded-full transition-transform group-hover:scale-150 duration-700"></div>
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 bg-brand-gold rounded-2xl flex items-center justify-center mb-6 text-brand-navy transition-transform duration-500 group-hover:rotate-12">
+                                <i data-lucide="code-2" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-4">바이브 코딩 실전</h3>
+                            <p class="text-slate-400 leading-relaxed break-keep">
+                                코딩 지식이 없어도 괜찮습니다. AI와 자연어로 대화하며 생각하는 대로 구현되는 <strong class="text-brand-gold">Vibe Coding</strong> 기술을 통해 나만의 웹사이트를 직접 완성합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section id="info" class="py-32">
+            <div class="container max-w-4xl mx-auto px-6">
+                <div class="bg-gradient-to-br from-slate-800 to-brand-navy rounded-[2.5rem] p-12 border border-white/10 shadow-3xl relative overflow-hidden">
+                    <div class="absolute -right-20 -bottom-20 opacity-5 rotate-12">
+                        <i data-lucide="calendar" class="w-96 h-96"></i>
+                    </div>
+                    
+                    <h2 class="text-4xl font-display font-bold mb-10 text-brand-gold">강의 상세 안내</h2>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex flex-col md:flex-row md:items-center gap-4">
+                            <div class="md:w-32 flex items-center gap-2 text-slate-500 font-medium uppercase tracking-widest text-xs">
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i> 일정
+                            </div>
+                            <div class="text-xl md:text-2xl font-bold text-white">
+                                2026년 4월 27일 (월) <br class="md:hidden"/>
+                                <span class="bg-brand-gold/20 text-brand-gold px-3 rounded-lg mx-0 md:mx-4">오후 7:00 ~ 9:00</span>
+                                <span class="text-sm font-normal text-slate-400">(2시간)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="h-px bg-white/5"></div>
+                        
+                        <div class="flex flex-col md:flex-row md:items-center gap-4">
+                            <div class="md:w-32 flex items-center gap-2 text-slate-500 font-medium uppercase tracking-widest text-xs">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i> 방식
+                            </div>
+                            <div class="text-lg md:text-xl font-bold text-white">
+                                실습 중심 워크숍 
+                                <span class="block text-sm font-normal text-brand-accent mt-1">※ 개인 노트북 지참 필수 (Chrome 브라우저 권장)</span>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-white/5"></div>
+
+                        <div class="flex flex-col md:flex-row md:items-center gap-4">
+                            <div class="md:w-32 flex items-center gap-2 text-slate-500 font-medium uppercase tracking-widest text-xs">
+                                <i data-lucide="ticket" class="w-4 h-4"></i> 수강료
+                            </div>
+                            <div class="text-3xl font-black text-white flex items-center gap-3">
+                                무료
+                                <span class="text-xs bg-brand-gold text-brand-navy px-2 py-1 rounded font-bold">LIMITED TIME</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / Footer -->
+        <section id="contact" class="py-32 bg-white text-brand-navy">
+            <div class="container max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                    <div class="max-w-xl space-y-8">
+                        <h2 class="text-4xl font-display font-black leading-tight italic">
+                            당신의 비즈니스를 <br/>
+                            <span class="text-brand-gold bg-brand-navy px-4 py-1 not-italic">AI로 업그레이드</span> 할 <br/>
+                            절호의 기회입니다.
+                        </h2>
+                        
+                        <div class="space-y-4 text-lg">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-1 bg-brand-navy/20 mt-3"></div>
+                                <p><strong>강사: 김종혁 이사</strong><br/><span class="text-slate-500 text-sm">공동체 IT 사회적협동조합, AI 실무 교육 전문가</span></p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-1 bg-brand-navy/20 mt-3"></div>
+                                <p><strong>주최: 공동체 IT 사회적협동조합</strong></p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-1 bg-brand-navy/20 mt-3"></div>
+                                <p><strong>문의: 조합 사무국</strong><br/><span class="text-slate-500 text-sm">신청 시 기재된 연락처로 안내 문자가 발송됩니다.</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-auto">
+                        <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200 shadow-xl flex flex-col items-center text-center space-y-6">
+                            <div id="qr-container" class="w-48 h-48 bg-white p-4 rounded-3xl border-2 border-slate-100 flex items-center justify-center overflow-hidden">
+                                <img src="qr_code_placeholder.png" alt="Registration QR Code" class="w-full h-full object-contain">
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2 uppercase tracking-wide">Join the workshop</h3>
+                                <p class="text-sm text-slate-500 mb-6">QR 코드를 스캔하여 <br/>지금 참가 신청서를 제출하세요.</p>
+                                <button class="w-full bg-brand-navy text-white px-8 py-4 rounded-2xl font-bold hover:shadow-2xl transition-all hover:-translate-y-1">
+                                    지금 바로 신청하기
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container max-w-7xl mx-auto px-6 mt-32 pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-400">
+                <p>© 2026 Community IT Social Cooperative. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-brand-navy">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-navy">Terms of Service</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Overlay Loading (for image save) -->
+    <div id="loading" class="fixed inset-0 bg-brand-navy/90 backdrop-blur-xl z-[100] hidden items-center justify-center flex-col">
+        <div class="w-12 h-12 border-4 border-brand-gold border-t-transparent rounded-full animate-spin mb-4"></div>
+        <p class="text-brand-gold font-bold">고해상도 포스터 생성 중...</p>
+    </div>
+
+    <!-- Hidden Poster Template for high-quality export -->
+    <div style="position: absolute; left: -9999px; top: 0;">
+        <div id="poster-capture" class="bg-brand-navy text-white overflow-hidden p-0" style="width: 800px; font-family: 'Noto Sans KR', sans-serif;">
+            <div class="relative px-12 py-20 text-center flex flex-col items-center">
+                <!-- Background pattern -->
+                <div class="absolute inset-0 opacity-20 pointer-events-none">
+                    <div class="absolute top-0 left-0 w-96 h-96 bg-brand-gold/20 rounded-full blur-[100px]"></div>
+                    <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-accent/20 rounded-full blur-[100px]"></div>
+                </div>
+
+                <div class="relative z-10 w-full flex flex-col items-center">
+                    <span class="inline-block border-2 border-brand-gold text-brand-gold font-black px-6 py-2 rounded-full text-lg mb-10 tracking-widest uppercase">
+                        Vibe Coding Workshop 2026
+                    </span>
+                    
+                    <h1 class="text-6xl font-black leading-tight mb-8 break-keep">
+                        AI를 활용한 <br/>
+                        <span style="color: #f59e0b;">업무 생산성 향상</span>
+                    </h1>
+                    
+                    <p class="text-3xl text-slate-300 font-light mb-12 break-keep leading-relaxed">
+                        내 사업 아이템, 단 <strong class="text-white border-b-4 border-brand-gold">2시간</strong> 만에<br/>
+                        AI로 실현하고 홍보사이트 제작 하기
+                    </p>
+
+                    <div class="flex gap-6 mb-16">
+                        <div class="bg-slate-800/80 px-8 py-6 rounded-3xl border border-white/10 flex flex-col items-center min-w-[160px]">
+                            <span class="text-brand-gold font-black text-2xl mb-1">2시간</span>
+                            <span class="text-slate-400 text-xs uppercase tracking-tighter">Quick result</span>
+                        </div>
+                        <div class="bg-slate-800/80 px-8 py-6 rounded-3xl border border-white/10 flex flex-col items-center min-w-[160px]">
+                            <span class="text-brand-gold font-black text-2xl mb-1">전액 무료</span>
+                            <span class="text-slate-400 text-xs uppercase tracking-tighter">Pilot offer</span>
+                        </div>
+                        <div class="bg-slate-800/80 px-8 py-6 rounded-3xl border border-white/10 flex flex-col items-center min-w-[160px]">
+                            <span class="text-brand-gold font-black text-2xl mb-1">직접 제작</span>
+                            <span class="text-slate-400 text-xs uppercase tracking-tighter">Hands-on</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-slate-800/50 rounded-[3rem] p-12 border border-white/10 text-left mb-16 relative overflow-hidden">
+                        <h2 class="text-3xl font-bold mb-8 text-brand-gold border-l-8 border-brand-gold pl-4">강의 안내</h2>
+                        <div class="space-y-6 text-xl">
+                            <div class="flex items-center gap-6 pb-6 border-b border-white/5">
+                                <span class="text-slate-500 w-24 font-bold">일시</span>
+                                <span class="font-black">2026년 4월 27일 (월) 19:00 - 21:00</span>
+                            </div>
+                            <div class="flex items-center gap-6 pb-6 border-b border-white/5">
+                                <span class="text-slate-500 w-24 font-bold">방식</span>
+                                <span class="font-black">실습 워크숍 (개인 노트북 지참)</span>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <span class="text-slate-500 w-24 font-bold">수강료</span>
+                                <span class="text-3xl font-black text-white">무료 <span class="text-sm font-normal text-brand-gold ml-2">※ 파일럿 강의 혜택</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full flex justify-between items-end gap-10 text-left border-t-8 border-brand-gold pt-12 pb-10">
+                        <div class="space-y-3">
+                            <p class="text-slate-400 text-sm">Organized by</p>
+                            <p class="text-2xl font-black">공동체 IT 사회적협동조합</p>
+                            <p class="text-slate-400">강사: 김종혁 이사 (AI 실무 전문가)</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-3xl flex flex-col items-center shadow-2xl">
+                            <img src="qr_code_placeholder.png" alt="QR" class="w-32 h-32 object-contain">
+                            <p class="text-brand-navy font-black text-xs mt-3 uppercase tracking-widest">Register Now</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=1.1"></script>
+</body>
+
+</html>
